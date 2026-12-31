@@ -24,22 +24,9 @@ module App
     # config.active_record.raise_in_transactional_callbacks = true
 
     require_relative '../lib/route_header'
+    require_relative '../lib/legacy_redirects'
     config.middleware.insert_before 0, RouteHeader
-
-    # rewrite URLs for backward-compatibility
-    config.middleware.insert_before(Rack::Runtime, Rack::Rewrite) do
-      # handle both encoded and non-encoded /s
-      r301 %r{^/atlas.php(\?id=(.*)%2F(.*))?$}, "/atlases/$2/$3"
-      r301 %r{^/atlas.php(\?id=(.*))?$}, "/atlases/$2"
-      r301 %r{^/atlases.php(.*)$}, "/atlases$1"
-      r301 %r{^/snapshot.php(\?id=(.*))?$}, "/snapshots/$2"
-      r301 %r{^/snapshots.php(.*)$}, "/snapshots$1"
-
-      # this S3 bucket is hard-coded here because these requests are purely
-      # legacy requests
-      r301 %r{^/files/prints/(.*)}, "http://s3.amazonaws.com/files.fieldpapers.org/atlases/$1"
-      r301 %r{^/files/scans/(.*)}, "http://s3.amazonaws.com/files.fieldpapers.org/snapshots/$1"
-    end
+    config.middleware.insert_before Rack::Runtime, LegacyRedirects
 
     # jobs run in a separate process (bin/jobs), with the queue in the primary database
     config.active_job.queue_adapter = :solid_queue

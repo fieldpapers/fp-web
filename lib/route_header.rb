@@ -4,7 +4,7 @@
 #
 # It sits at the top of the middleware stack (outside ShowExceptions), so error
 # responses are labeled too. Requests that never reach the router (static files,
-# Rack::Rewrite redirects, unmatched paths, etc) get no header.
+# legacy redirects, unmatched paths, etc) get no header.
 class RouteHeader
   def initialize(app)
     @app = app
@@ -13,7 +13,7 @@ class RouteHeader
   def call(env)
     status, headers, body = @app.call(env)
     route = ActionDispatch::Request.new(env).route_uri_pattern
-    headers["X-Route"] = route.delete_suffix("(.:format)") if route
+    headers["x-route"] = route.delete_suffix("(.:format)") if route
     [status, headers, body]
   end
 end

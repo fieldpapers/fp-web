@@ -29,9 +29,6 @@ gem "kaminari-i18n"
 gem "leaflet-rails", git: 'https://github.com/stamen/leaflet-rails'
 gem "kt-paperclip", "~> 8.0" # file attachments
 gem "puma", "~> 7.2" # app server
-gem "rack", "~> 2.2" # rack 3 breaks rack-rewrite
-gem "rack-contrib"
-gem "rack-rewrite" # URL rewriting middleware
 gem "rails-i18n", "~> 7.0"
 gem "s3_direct_upload", git: 'https://github.com/waynehoover/s3_direct_upload'
 gem "solid_queue", "~> 1.4" # background jobs

@@ -41,5 +41,6 @@ Rails.application.routes.draw do
 
   resources :snapshots, only: [:index, :show, :new, :create], :concerns => :pageable
 
-  mount Rack::NotFound.new("public/404.html") => "activity.php"
+  not_found_html = Rails.public_path.join("404.html").read
+  match "/activity.php", to: ->(_env) { [404, { "content-type" => "text/html" }, [not_found_html]] }, via: :all
 end
