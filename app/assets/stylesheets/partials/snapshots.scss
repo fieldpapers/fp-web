@@ -1,25 +1,15 @@
 .status-text,
-.upload,
 .uploading .status-text.default,
 .uploading .upload-form,
 .uploading .status-text.error,
-.error .status-text.default,
-.error .upload {
+.error .status-text.default {
   display: none;
 }
 
 .status-text.default,
 .error .status-text.error,
-.uploading .status-text.uploading,
-.uploading .upload {
+.uploading .status-text.uploading {
   display: block;
-}
-
-.upload {
-  border: 0;
-  margin-bottom: 2.5rem;
-  padding-top: 0;
-  margin-top: 0;
 }
 
 .error.msg {

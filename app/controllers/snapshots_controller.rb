@@ -10,15 +10,17 @@ class SnapshotsController < ApplicationController
 
   def new
     @snapshot = Snapshot.new
+    @s3_direct_post = s3_presigned_post if FieldPapers::PERSIST == "s3"
   end
 
-  # @http_method XHR POST
-  # @url /snapshots
   def create
     @snapshot = Snapshot.create!(snapshot_upload_params)
     ProcessSnapshotJob.perform_later(@snapshot.id)
 
-    redirect_to snapshot_url(@snapshot) unless request.xhr?
+    respond_to do |format|
+      format.html { redirect_to snapshot_url(@snapshot) }
+      format.json { render json: { url: snapshot_url(@snapshot) }, status: :created }
+    end
   end
 
   def index
@@ -61,6 +63,20 @@ class SnapshotsController < ApplicationController
   end
 
   private
+
+  def s3_presigned_post
+    # Path-style URLs are required for dotted bucket names like files.fieldpapers.org
+    # and match Snapshot::S3_UPLOAD_URL_FORMAT and fp-tasks' URL parser.
+    client = Aws::S3::Client.new(force_path_style: true)
+    Aws::S3::Bucket.new(FieldPapers::S3_BUCKET_NAME, client: client).presigned_post(
+      key: "uploads/#{Time.now.to_i}-#{SecureRandom.hex}/${filename}",
+      acl: "private",
+      content_length_range: 1..25.megabytes,
+      content_type_starts_with: "image/",
+      success_action_status: "201",
+      signature_expiration: 24.hours.from_now,
+    )
+  end
 
   def snapshot_upload_params
     case FieldPapers::PERSIST

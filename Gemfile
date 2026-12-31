@@ -30,7 +30,6 @@ gem "leaflet-rails", git: 'https://github.com/stamen/leaflet-rails'
 gem "kt-paperclip", "~> 8.0" # file attachments
 gem "puma", "~> 7.2" # app server
 gem "rails-i18n", "~> 7.0"
-gem "s3_direct_upload", git: 'https://github.com/waynehoover/s3_direct_upload'
 gem "solid_queue", "~> 1.4" # background jobs
 gem "csv" # no longer a default gem as of Ruby 3.4
 gem "json", "~> 2.21"

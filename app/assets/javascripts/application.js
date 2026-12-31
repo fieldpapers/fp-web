@@ -13,7 +13,6 @@
 //= require jquery
 //= require jquery_ujs
 //= require leaflet
-//= require s3_direct_upload
 //= require_directory ./fp
 //= require_tree .
 
