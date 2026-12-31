@@ -14,7 +14,6 @@
 //= require jquery_ujs
 //= require leaflet
 //= require s3_direct_upload
-//= requite mapbox.js
 //= require_directory ./fp
 //= require_tree .
 

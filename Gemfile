@@ -14,8 +14,6 @@ gem "terser", ">= 1.1.14"
 gem "jquery-rails"
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem "jbuilder", "~> 2.11.5"
-# bundle exec rake doc:rails generates the API under doc/api.
-gem "sdoc", "~> 2.6.1", group: :doc
 
 ## explicit choices
 
@@ -24,7 +22,6 @@ gem "aws-sdk-s3", '~> 1.120'
 gem 'aws-sdk-rails', '~> 3.7', '>= 3.7.1'
 gem "devise", "~> 5.0" # authentication
 gem "devise-i18n" # Devise translations
-gem "devise-i18n-views" # internationalized views for Devise
 gem "faraday" # http client
 gem "friendly_id", "~> 5.5.0" # alphanumeric slugs
 gem "gettext_i18n_rails", "~> 1.13.0" # gettext-style i18n
@@ -44,30 +41,17 @@ gem "solid_queue", "~> 1.4" # background jobs
 gem "csv" # no longer a default gem as of Ruby 3.4
 gem "json", "~> 2.21"
 gem 'geo', git: 'https://github.com/ollie/geo-mercator.git'
-gem 'actionview-encoded_mail_to'
-gem 'mapbox-rails', git: 'https://github.com/aai/mapbox-rails'
 
 ## development-only dependencies
 
 group :development do
-  gem "annotate", "~> 3.2.0" # model annotation
-
   gem "gettext", ">= 3.4.3", require: false
-  gem "guard"
-  gem "guard-bundler", require: false
-  gem "guard-livereload", "~> 2.5.2", require: false
-  gem "guard-minitest"
-  gem "foreman"
 
   # Access an IRB console on exception pages or by using <%= console %> in views
   gem "web-console", "~> 4.2.0"
 end
 
 group :development, :test do
-  # Call "byebug" anywhere in the code to stop execution and get a debugger console
-  gem "byebug"
-
-  gem "meta_request" # to support https://github.com/dejan/rails_panel
   gem "minitest-reporters"
 
   gem "rake"
