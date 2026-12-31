@@ -186,14 +186,11 @@ GEM
       net-http (~> 0.5)
     fast_gettext (4.0.0)
       prime
-    ffi (1.17.4)
     ffi (1.17.4-aarch64-linux-gnu)
     ffi (1.17.4-arm64-darwin)
     ffi (1.17.4-x86_64-linux-gnu)
     fiddle (1.1.8)
     forwardable (1.4.0)
-    friendly_id (5.5.1)
-      activerecord (>= 4.0.0)
     fugit (1.14.0)
       et-orbi (~> 1.4)
       raabro (~> 1.4)
@@ -329,7 +326,6 @@ GEM
       webfinger (~> 2.0)
     orm_adapter (0.5.0)
     ostruct (0.6.3)
-    pg (1.6.3)
     pg (1.6.3-aarch64-linux)
     pg (1.6.3-arm64-darwin)
     pg (1.6.3-x86_64-linux)
@@ -503,7 +499,6 @@ DEPENDENCIES
   devise (~> 5.0)
   devise-i18n
   faraday
-  friendly_id (~> 5.5.0)
   gettext (>= 3.4.3)
   gettext_i18n_rails (~> 1.13.0)
   has_scope

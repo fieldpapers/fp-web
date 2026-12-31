@@ -47,15 +47,11 @@ require "uri"
 #
 
 class Snapshot < ActiveRecord::Base
-  include FriendlyId
+  include Slugged
   include Processable
   include Rails.application.routes.url_helpers
 
   completed_at_column :decoded_at
-
-  # friendly_id configuration
-
-  friendly_id :random_id, use: :slugged
 
   # kaminari (pagination) configuration
 
@@ -280,15 +276,5 @@ private
 
   def apply_defaults
     self.progress ||= 0
-  end
-
-  def random_id
-    # use multiple attempts of a lambda for slug candidates
-
-    25.times.map do
-      -> {
-        rand(2**256).to_s(36).ljust(8,'a')[0..7]
-      }
-    end
   end
 end

@@ -117,4 +117,21 @@ class AtlasTest < ActiveSupport::TestCase
       refute atlas.valid?, "#{rows}x#{cols} should be invalid"
     end
   end
+
+  test "assigns a random 8-char lowercase alphanumeric slug and uses it as to_param" do
+    atlas = create_atlas(rows: 1, cols: 1)
+    assert_match(/\A[a-z0-9]{8}\z/, atlas.slug)
+    assert_equal atlas.slug, atlas.to_param
+  end
+
+  test "retries slug generation on collision with existing records, including private ones" do
+    existing = create_atlas(rows: 1, cols: 1)
+    existing.update_column(:private, true)
+
+    candidates = [existing.slug, "zzzz9999"]
+    SecureRandom.stub(:alphanumeric, ->(*, **) { candidates.shift }) do
+      atlas = create_atlas(rows: 1, cols: 1)
+      assert_equal "zzzz9999", atlas.slug
+    end
+  end
 end
