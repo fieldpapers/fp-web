@@ -17,7 +17,7 @@ gem "jquery-rails"
 
 gem "aws-sdk-core", "~> 3"
 gem "aws-sdk-s3", '~> 1.120'
-gem 'aws-sdk-rails', '~> 3.7', '>= 3.7.1'
+gem "aws-actionmailer-ses", "~> 1.2"
 gem "devise", "~> 5.0" # authentication
 gem "devise-i18n" # Devise translations
 gem "faraday" # http client

@@ -7,9 +7,3 @@ Aws.config.update(
   region: FieldPapers::AWS_REGION,
   credentials: creds
 )
-
-Aws::Rails.add_action_mailer_delivery_method(
-  :ses,
-  credentials: creds,
-  region: FieldPapers::AWS_REGION,
-)
