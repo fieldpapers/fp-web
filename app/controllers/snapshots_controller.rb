@@ -44,6 +44,20 @@ class SnapshotsController < ApplicationController
     @snapshot = Atlas.unscoped do
       Snapshot.unscoped.includes(:atlas).find_by!(slug: params[:id])
     end
+
+    respond_to do |format|
+      format.html
+      format.fpxml
+      format.json do
+        render json: {
+          id: @snapshot.slug,
+          geotiff: { url: @snapshot.geotiff_url },
+          bbox: @snapshot.bbox,
+          tiles: ["#{FieldPapers::TILE_BASE_URL}/snapshots/#{@snapshot.slug}/{z}/{x}/{y}.png"],
+          tilejson_url: helpers.tilejson_url(@snapshot),
+        }
+      end
+    end
   end
 
   private

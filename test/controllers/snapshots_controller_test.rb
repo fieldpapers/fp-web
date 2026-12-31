@@ -80,4 +80,23 @@ class SnapshotsControllerTest < ActionController::TestCase
 
     assert_raises(ActiveRecord::RecordNotFound) { get :index, params: { atlas_id: atlas.id.to_s }, format: :csv }
   end
+
+  test "json show returns snapshot metadata and tile URLs" do
+    atlas = create_atlas(rows: 1, cols: 1)
+    create_snapshot(atlas, "A1", "snap0001")
+    snapshot = Snapshot.unscoped.find_by!(slug: "snap0001")
+    snapshot.update_columns(geotiff_url: "https://example.com/snap0001.tif")
+
+    get :show, params: { id: "snap0001" }, format: :json
+
+    assert_response :success
+    body = JSON.parse(response.body)
+    assert_equal({
+      "id" => "snap0001",
+      "geotiff" => { "url" => "https://example.com/snap0001.tif" },
+      "bbox" => snapshot.bbox,
+      "tiles" => ["#{FieldPapers::TILE_BASE_URL}/snapshots/snap0001/{z}/{x}/{y}.png"],
+      "tilejson_url" => "#{FieldPapers::TILE_BASE_URL}/snapshots/snap0001/index.json",
+    }, body)
+  end
 end
