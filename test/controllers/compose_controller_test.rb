@@ -33,4 +33,26 @@ class ComposeControllerTest < ActionController::TestCase
     assert_equal "An atlas can have at most 100 pages", flash[:alert]
     assert_no_enqueued_jobs
   end
+
+  test "create with geojson point computes extent and redirects to compose" do
+    geojson = {
+      type: "FeatureCollection",
+      features: [
+        {
+          type: "Feature",
+          properties: { zoom: 16 },
+          geometry: { type: "Point", coordinates: [-122.2734, 37.8041] },
+        }
+      ],
+    }.to_json
+
+    post :create, params: { geojson_data: geojson }
+
+    assert_response :redirect
+    params_out = Rack::Utils.parse_nested_query(URI.parse(response.location).query)
+    assert_in_delta 37.8041, params_out["lat"].to_f, 1e-4
+    assert_in_delta(-122.2734, params_out["lon"].to_f, 1e-4)
+    assert_operator params_out["west"].to_f, :<, params_out["east"].to_f
+    assert_operator params_out["south"].to_f, :<, params_out["north"].to_f
+  end
 end

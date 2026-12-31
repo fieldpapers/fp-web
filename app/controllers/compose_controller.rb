@@ -1,6 +1,6 @@
 require "providers"
 require "json"
-require "geo"
+require "mercator"
 require "csv"
 
 class ComposeController < ApplicationController
@@ -170,7 +170,7 @@ class ComposeController < ApplicationController
   end
 
   def point_extent(point, zoom, dimensions)
-    px = Geo::Utils.pixel_coord(point[0], point[1], zoom)
+    px = Mercator.pixel_coord(point[0], point[1], zoom)
     top_left_px = [
       px[0] - (dimensions[0] / 2),
       px[1] - (dimensions[1] / 2)
@@ -180,8 +180,8 @@ class ComposeController < ApplicationController
       px[1] + (dimensions[1] / 2)
     ]
 
-    west_north = Geo::Utils.ll_coord(top_left_px[0], top_left_px[1], zoom)
-    east_south = Geo::Utils.ll_coord(bottom_right_px[0], bottom_right_px[1], zoom)
+    west_north = Mercator.ll_coord(top_left_px[0], top_left_px[1], zoom)
+    east_south = Mercator.ll_coord(bottom_right_px[0], bottom_right_px[1], zoom)
 
     return [
       west_north[0],

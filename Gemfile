@@ -40,7 +40,6 @@ gem "s3_direct_upload", git: 'https://github.com/waynehoover/s3_direct_upload'
 gem "solid_queue", "~> 1.4" # background jobs
 gem "csv" # no longer a default gem as of Ruby 3.4
 gem "json", "~> 2.21"
-gem 'geo', git: 'https://github.com/ollie/geo-mercator.git'
 
 ## development-only dependencies
 
