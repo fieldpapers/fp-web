@@ -11,13 +11,12 @@ gem "sprockets-rails", "~> 3.5"
 
 ## explicit choices
 
-gem "aws-sdk-core", "~> 3"
 gem "aws-sdk-s3", '~> 1.120'
 gem "aws-actionmailer-ses", "~> 1.2"
 gem "devise", "~> 5.0" # authentication
 gem "devise-i18n" # Devise translations
 gem "faraday" # http client
-gem "gettext_i18n_rails", "~> 1.13.0" # gettext-style i18n
+gem "gettext_i18n_rails", "~> 2.4" # gettext-style i18n
 gem "has_scope" # automatic filter generation
 gem "http_accept_language"
 gem "kaminari" # pagination
@@ -27,7 +26,6 @@ gem "puma", "~> 8.2" # app server
 gem "rails-i18n", "~> 8.1"
 gem "solid_queue", "~> 1.4" # background jobs
 gem "csv" # no longer a default gem as of Ruby 3.4
-gem "json", "~> 2.21"
 
 ## development-only dependencies
 
@@ -35,7 +33,7 @@ group :development do
   gem "gettext", ">= 3.4.3", require: false
 
   # Access an IRB console on exception pages or by using <%= console %> in views
-  gem "web-console", "~> 4.2.0"
+  gem "web-console", "~> 4.3"
 end
 
 group :development, :test do
@@ -48,6 +46,6 @@ gem "pg", "~> 1.6"
 
 gem "omniauth", "~> 2.3"
 gem "omniauth-rails_csrf_protection", "~> 2.0"
-gem "omniauth_openid_connect", "~> 0.8.0"
+gem "omniauth_openid_connect", "~> 0.9"
 
 gem "minitest-mock", "~> 5.27", group: :test
