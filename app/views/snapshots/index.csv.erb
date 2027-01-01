@@ -1,7 +1,7 @@
 <%
 row_names = [""] + ("A".."Z").to_a
 
-grid = ""
+grid = +""
 
 if @atlas.cols == 0 && @atlas.rows == 0
   slugs = @atlas.snapshots.pluck(:slug)
