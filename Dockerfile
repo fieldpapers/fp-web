@@ -5,7 +5,6 @@ RUN apt-get update -qq && \
       build-essential \
       git \
       curl \
-      nodejs \
       libpq-dev \
       zlib1g-dev \
       libssl-dev \

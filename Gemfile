@@ -8,8 +8,6 @@ ruby "3.4.13"
 gem "rails", "7.2.3.2"
 # Asset pipeline
 gem "sprockets-rails", "~> 3.5"
-# Use terser-ruby as compressor for JavaScript assets
-gem "terser", ">= 1.1.14"
 
 ## explicit choices
 
