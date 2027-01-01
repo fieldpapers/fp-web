@@ -5,7 +5,7 @@ ruby "3.4.13"
 ## standard dependencies
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails"
-gem "rails", "~> 8.0.0"
+gem "rails", "~> 8.1"
 # Asset pipeline
 gem "sprockets-rails", "~> 3.5"
 
@@ -24,7 +24,7 @@ gem "kaminari" # pagination
 gem "kaminari-i18n"
 gem "leaflet-rails", git: 'https://github.com/stamen/leaflet-rails'
 gem "puma", "~> 7.2" # app server
-gem "rails-i18n", "~> 8.0.0"
+gem "rails-i18n", "~> 8.1"
 gem "solid_queue", "~> 1.4" # background jobs
 gem "csv" # no longer a default gem as of Ruby 3.4
 gem "json", "~> 2.21"

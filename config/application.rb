@@ -31,9 +31,6 @@ module App
     # jobs run in a separate process (bin/jobs), with the queue in the primary database
     config.active_job.queue_adapter = :solid_queue
 
-    # opt in to Rails 8.1 behavior early to silence the 8.0 deprecation warning
-    config.active_support.to_time_preserves_timezone = :zone
-
     # this allows us to use url_helpers in models without passing all the args
     config.after_initialize do
       Rails.application.routes.default_url_options[:host] = FieldPapers::BASE_URL
