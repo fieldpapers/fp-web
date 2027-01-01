@@ -1,4 +1,4 @@
-// The header spans the top of the window; the form and map fill the rest.
+/* The header spans the top of the window; the form and map fill the rest. */
 body.compose {
   display: grid;
   grid-template: auto minmax(0, 1fr) / 225px minmax(0, 1fr);
@@ -13,8 +13,8 @@ body.compose {
   }
 }
 
-// A column of full-width controls, with the submit button at the bottom (or
-// after the controls, scrolling, if the window is too short).
+/* A column of full-width controls, with the submit button at the bottom (or
+   after the controls, scrolling, if the window is too short). */
 #compose-form {
   display: flex;
   flex-direction: column;
@@ -80,10 +80,10 @@ body.compose {
 
 .notes {
   display: none;
+}
 
-  #compose-form:has(#atlas_layout:checked) & {
-    display: block;
-  }
+#compose-form:has(#atlas_layout:checked) .notes {
+  display: block;
 }
 
 .paper {
@@ -92,7 +92,7 @@ body.compose {
   gap: 8px;
 }
 
-// Fixed, so that it isn't clipped by the scrolling form.
+/* Fixed, so that it isn't clipped by the scrolling form. */
 .help {
   font-size: 1.2rem;
   cursor: help;
@@ -105,9 +105,9 @@ body.compose {
     margin-top: 10px;
     padding: 8px;
     background: white;
-    border: 1px solid $light-grey;
+    border: 1px solid var(--light-grey);
     border-radius: 3px;
-    color: $dark-grey;
+    color: var(--dark-grey);
     font-weight: bold;
     opacity: 0;
     pointer-events: none;
@@ -120,8 +120,8 @@ body.compose {
   }
 }
 
-// Isolated so that Leaflet's z-indexes don't put the map above the form's
-// tooltips.
+/* Isolated so that Leaflet's z-indexes don't put the map above the form's
+   tooltips. */
 #compose-map {
   margin: 10px 10px 10px 0;
   isolation: isolate;
@@ -145,9 +145,9 @@ body.compose {
   }
 }
 
-// The white panel is .grid-controls itself; its ::before and ::after extend it
-// leftward to wrap around the Leaflet zoom control. Keep its right edge clear
-// of .fp-geocoder-input.
+/* The white panel is .grid-controls itself; its ::before and ::after extend it
+   leftward to wrap around the Leaflet zoom control. Keep its right edge clear
+   of .fp-geocoder-input. */
 .grid-controls {
   position: absolute;
   top: 5px;
@@ -163,7 +163,7 @@ body.compose {
   border-left: none;
   border-radius: 0 5px 5px 0;
 
-  // Offsets are relative to the padding box, i.e. inside the top border.
+  /* Offsets are relative to the padding box, i.e. inside the top border. */
   &::before,
   &::after {
     content: "";
@@ -212,15 +212,15 @@ body.compose {
     width: 24px;
     height: 100%;
     padding: 0;
-    color: $font-color;
+    color: var(--font-color);
     background-color: #fff;
-    border: 1px solid rgba($dark-grey, 0.7);
+    border: 1px solid rgb(51 51 51 / 0.7);
     border-radius: 0;
   }
 
   button {
     &:hover {
-      background-color: $hover-color;
+      background-color: var(--hover-color);
     }
 
     &:first-of-type {
@@ -229,18 +229,18 @@ body.compose {
     }
 
     &:last-of-type {
-      border-left-color: rgba($dark-grey, 0.2);
+      border-left-color: rgb(51 51 51 / 0.2);
       border-radius: 0 4px 4px 0;
     }
   }
 
   output {
     border-right: none;
-    border-left-color: rgba($dark-grey, 0.2);
+    border-left-color: rgb(51 51 51 / 0.2);
   }
 }
 
-// The page grid overlay drawn by L.PageComposer.
+/* The page grid overlay drawn by L.PageComposer. */
 .leaflet-areaselect-container {
   position: absolute;
   z-index: 10;

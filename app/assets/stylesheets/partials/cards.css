@@ -1,11 +1,11 @@
-// The landing page's three illustrated steps.
+/* The landing page's three illustrated steps. */
 .cards {
   display: grid;
   gap: 3rem 4%;
   margin-bottom: 2.5rem;
   text-align: center;
 
-  @media (#{$bp-larger-than-tablet}) {
+  @media (min-width: 750px) {
     grid-template-columns: repeat(3, 1fr);
   }
 }

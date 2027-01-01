@@ -1,0 +1,14 @@
+/*
+ *= require leaflet
+ *= require partials/base
+ *= require partials/nav
+ *= require partials/pagination
+ *= require partials/common
+ *= require partials/cards
+ *= require partials/map-cards
+ *= require partials/map
+ *= require partials/compose
+ *= require partials/atlases
+ *= require partials/snapshots
+ *= require partials/helpers
+ */

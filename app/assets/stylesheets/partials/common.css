@@ -16,14 +16,13 @@
   }
 }
 
-// Keeps prose at a readable line length.
+/* Keeps prose at a readable line length. */
 .narrow {
   max-width: 64rem;
 }
 
-
-// Flash messages (one-off results of an action) and banners (persistent
-// prompts with an action button).
+/* Flash messages (one-off results of an action) and banners (persistent
+   prompts with an action button). */
 .flash,
 .banner {
   margin-bottom: 2.5rem;
@@ -33,12 +32,12 @@
 
 .flash.notice {
   color: #2b542c;
-  background-color: $success-color;
+  background-color: var(--success-color);
 }
 
 .flash.alert {
   color: #843534;
-  background-color: $error-color;
+  background-color: var(--error-color);
 }
 
 .banner {
@@ -47,7 +46,7 @@
   align-items: center;
   gap: 1rem 2rem;
   color: #245269;
-  background-color: $info-color;
+  background-color: var(--info-color);
   border-left: 4px solid #31708f;
   border-radius: 0 3px 3px 0;
 
@@ -55,7 +54,7 @@
     margin: 0;
   }
 
-  // Shares a row with the button when there's room for both.
+  /* Shares a row with the button when there's room for both. */
   p {
     flex: 1 1 30rem;
   }
@@ -65,8 +64,8 @@
   color: #666;
 }
 
-// A small label for a record's state. Some translated strings embed a bare
-// <span class='private'>, so that class alone is styled as a badge too.
+/* A small label for a record's state. Some translated strings embed a bare
+   <span class='private'>, so that class alone is styled as a badge too. */
 .badge,
 .private {
   display: inline-block;
@@ -87,7 +86,7 @@
 }
 
 .badge.failed {
-  background-color: $danger-color;
+  background-color: var(--danger-color);
 }
 
 .badge.processing {
@@ -96,25 +95,25 @@
 }
 
 .button-secondary {
-  color: $font-color;
+  color: var(--font-color);
   background-color: #fff;
-  border-color: $border-color;
+  border-color: var(--border-color);
 
   &:hover {
     background-color: #fff;
-    border-color: $font-color;
+    border-color: var(--font-color);
   }
 }
 
-// For destructive actions
+/* For destructive actions */
 .button-danger {
   color: #fff;
-  background-color: $danger-color;
-  border-color: $danger-color;
+  background-color: var(--danger-color);
+  border-color: var(--danger-color);
 
   &:hover {
-    background-color: darken($danger-color, 8%);
-    border-color: darken($danger-color, 8%);
+    background-color: #7f1e1b;
+    border-color: #7f1e1b;
   }
 }
 
@@ -123,7 +122,7 @@
   gap: 3rem;
   margin-bottom: 2.5rem;
 
-  @media (#{$bp-larger-than-tablet}) {
+  @media (min-width: 750px) {
     grid-template-columns: 1fr 1fr;
     column-gap: 0;
 
@@ -133,12 +132,12 @@
 
     > section + section {
       padding-left: 3rem;
-      border-left: 1px solid $light-grey;
+      border-left: 1px solid var(--light-grey);
     }
   }
 }
 
-// forms
+/* forms */
 .form-help {
   color: #666;
   margin-bottom: 1rem;
@@ -167,8 +166,7 @@
   white-space: nowrap;
 }
 
-
-//inline-linkbar
+/* inline-linkbar */
 .inline-linkbar {
   position: relative;
   margin: 0;
@@ -210,12 +208,12 @@
   margin-left: 5px;
 }
 
-// Plain list
+/* Plain list */
 .plain-list {
   list-style: none;
 }
 
-// An atlas's activity, with export and editing links beside it.
+/* An atlas's activity, with export and editing links beside it. */
 .atlas-details {
   display: flex;
   flex-wrap: wrap;
@@ -226,7 +224,7 @@
   }
 }
 
-// A right-aligned list of links, e.g. to edit in OSM editors.
+/* A right-aligned list of links, e.g. to edit in OSM editors. */
 .options-list {
   width: fit-content;
   margin-left: auto;
@@ -243,7 +241,7 @@
   font-weight: bold;
 }
 
-// thumbnails
+/* thumbnails */
 .thumbnail {
   display: inline-block;
   padding: 4px;
@@ -264,7 +262,7 @@
   max-width: 100%;
 }
 
-// progress bars
+/* progress bars */
 .progress-bar,
 .upload .progress {
   height: 20px;

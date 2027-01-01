@@ -1,27 +1,27 @@
-// Variables and classless element styles. Element rules are wrapped in
-// :where() so that any class selector overrides them.
+/*
+ * Variables and classless element styles. Element rules are wrapped in
+ * :where() so that any class selector overrides them.
+ */
 
-$font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-$font-color: #222;
-$muted-color: #666;
-$border-color: #bbb;
-$light-grey: #e1e1e1;
-$dark-grey: #333;
+:root {
+  --font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-color: #222;
+  --muted-color: #666;
+  --border-color: #bbb;
+  --light-grey: #e1e1e1;
+  --dark-grey: #333;
 
-$link-color: #09F;
-$link-visited-color: #339;
-$primary-color: #0070c0;
-$danger-color: #a12622;
+  --link-color: #09F;
+  --link-visited-color: #339;
+  --primary-color: #0070c0;
+  --danger-color: #a12622;
 
-$success-color: #dff0d8;
-$info-color: #d9edf7;
-$warning-color: #fcf8e3;
-$error-color: #f2dede;
-$hover-color: #fafafa;
-
-$bp-larger-than-mobile: "min-width: 401px";
-$bp-larger-than-phablet: "min-width: 550px";
-$bp-larger-than-tablet: "min-width: 750px";
+  --success-color: #dff0d8;
+  --info-color: #d9edf7;
+  --warning-color: #fcf8e3;
+  --error-color: #f2dede;
+  --hover-color: #fafafa;
+}
 
 *,
 *::before,
@@ -29,21 +29,21 @@ $bp-larger-than-tablet: "min-width: 750px";
   box-sizing: border-box;
 }
 
-// So that 1rem = 10px.
+/* So that 1rem = 10px. */
 html {
   font-size: 62.5%;
 }
 
 body {
   margin: 10px;
-  font-family: $font-family;
+  font-family: var(--font-family);
   font-size: 1.5rem;
   line-height: 1.6;
-  color: $font-color;
+  color: var(--font-color);
 }
 
 :focus-visible {
-  outline: 2px solid $primary-color;
+  outline: 2px solid var(--primary-color);
   outline-offset: 2px;
 }
 
@@ -59,7 +59,7 @@ body {
 :where(h5) { font-size: 1.8rem; line-height: 1.5; letter-spacing: -0.05rem; }
 :where(h6) { font-size: 1.5rem; line-height: 1.6; }
 
-@media (#{$bp-larger-than-phablet}) {
+@media (min-width: 550px) {
   :where(h1) { font-size: 5rem; }
   :where(h2) { font-size: 4.2rem; }
   :where(h3) { font-size: 3.6rem; }
@@ -80,18 +80,18 @@ body {
 }
 
 :where(a) {
-  color: $link-color;
+  color: var(--link-color);
 }
 
 :where(a:visited) {
-  color: $link-visited-color;
+  color: var(--link-visited-color);
 }
 
 :where(code) {
   padding: 0.2rem 0.5rem;
   font-size: 90%;
-  background: lighten($light-grey, 6.4%);
-  border: 1px solid $light-grey;
+  background: #f1f1f1;
+  border: 1px solid var(--light-grey);
   border-radius: 3px;
 }
 
@@ -104,14 +104,14 @@ body {
 :where(hr) {
   margin: 3rem 0 3.5rem;
   border: 0;
-  border-top: 1px solid $light-grey;
+  border-top: 1px solid var(--light-grey);
 }
 
 :where(img) {
   max-width: 100%;
 }
 
-// Forms
+/* Forms */
 
 :where(fieldset) {
   min-width: 0;
@@ -142,7 +142,7 @@ body {
 
 :where([type=checkbox], [type=radio]) {
   margin: 0;
-  accent-color: $primary-color;
+  accent-color: var(--primary-color);
 }
 
 :where(input:not([type=checkbox], [type=radio], [type=file], [type=hidden], [type=submit], [type=button], [type=reset], [type=image]), select, textarea) {
@@ -176,29 +176,29 @@ body {
   font: inherit;
   font-weight: 600;
   line-height: 1.6;
-  color: $font-color;
+  color: var(--font-color);
   text-align: center;
   text-decoration: none;
   white-space: nowrap;
   background-color: #fff;
-  border: 1px solid $border-color;
+  border: 1px solid var(--border-color);
   border-radius: 3px;
   cursor: pointer;
 }
 
 :where(button:hover, [type=submit]:hover, [type=button]:hover, [type=reset]:hover, .button:hover) {
-  border-color: $font-color;
+  border-color: var(--font-color);
 }
 
 :where([type=submit]) {
   color: #fff;
-  background-color: $primary-color;
-  border-color: $primary-color;
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
 }
 
 :where([type=submit]:hover) {
-  background-color: darken($primary-color, 8%);
-  border-color: darken($primary-color, 8%);
+  background-color: #005897;
+  border-color: #005897;
 }
 
 :where(button:disabled, [type=submit]:disabled, [type=button]:disabled, [type=reset]:disabled) {

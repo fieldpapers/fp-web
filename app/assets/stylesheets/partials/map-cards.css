@@ -40,10 +40,6 @@
     max-width: 100%;
     height: 240px;
     border: 0;
-
-    @media (#{$bp-larger-than-tablet}) {
-      //height: 148px;
-    }
   }
 
   .map-card-preview.static-map > div {
@@ -70,18 +66,18 @@
   box-shadow: none;
 
   &:hover {
-    border-color: $link-color;
+    border-color: var(--link-color);
   }
 
   a,
   a:visited {
     display: block;
-    color: $font-color;
+    color: var(--font-color);
     text-decoration: none;
   }
 
   a:hover {
-    color: $link-color;
+    color: var(--link-color);
   }
 
   .map-card-preview img {

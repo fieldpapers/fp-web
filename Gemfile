@@ -6,8 +6,8 @@ ruby "3.4.13"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails"
 gem "rails", "7.2.3.2"
-# Use SCSS for stylesheets
-gem "sass-rails", "~> 6.0.0"
+# Asset pipeline
+gem "sprockets-rails", "~> 3.5"
 # Use terser-ruby as compressor for JavaScript assets
 gem "terser", ">= 1.1.14"
 # Use jquery as the JavaScript library
