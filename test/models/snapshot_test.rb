@@ -92,9 +92,11 @@ class SnapshotTest < ActiveSupport::TestCase
   test "validates S3 upload URL and image content type" do
     valid_url = "https://s3.amazonaws.com/#{FieldPapers::S3_BUCKET_NAME}/uploads/123-abc/scan.jpg"
 
-    assert Snapshot.new(s3_scene_url: valid_url, scene_content_type: "image/jpeg").valid?
-    refute Snapshot.new(s3_scene_url: "https://evil.example/uploads/123/scan.jpg", scene_content_type: "image/jpeg").valid?
-    refute Snapshot.new(s3_scene_url: valid_url, scene_content_type: "application/pdf").valid?
+    with_const(FieldPapers, :PERSIST, "s3") do
+      assert Snapshot.new(s3_scene_url: valid_url, scene_content_type: "image/jpeg").valid?
+      refute Snapshot.new(s3_scene_url: "https://evil.example/uploads/123/scan.jpg", scene_content_type: "image/jpeg").valid?
+      refute Snapshot.new(s3_scene_url: valid_url, scene_content_type: "application/pdf").valid?
+    end
   end
 
   test "saves uploaded scene file to STATIC_PATH in local persistence mode" do
@@ -113,17 +115,5 @@ class SnapshotTest < ActiveSupport::TestCase
         end
       end
     end
-  end
-
-  private
-
-  def with_const(mod, name, value)
-    orig = mod.const_get(name)
-    mod.send(:remove_const, name)
-    mod.const_set(name, value)
-    yield
-  ensure
-    mod.send(:remove_const, name)
-    mod.const_set(name, orig)
   end
 end

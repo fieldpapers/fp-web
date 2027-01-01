@@ -105,19 +105,21 @@ class SnapshotsControllerTest < ActionController::TestCase
     orig_creds = Aws.config[:credentials]
     Aws.config[:credentials] = Aws::Credentials.new("AKIAEXAMPLE", "SECRETEXAMPLE")
 
-    get :new
+    with_const(FieldPapers, :PERSIST, "s3") do
+      get :new
 
-    assert_response :success
-    assert_select "#s3_uploader[data-url][data-fields][data-callback-url]" do |elements|
-      el = elements.first
-      assert_equal "https://s3.amazonaws.com/#{FieldPapers::S3_BUCKET_NAME}", el["data-url"]
-      assert_equal snapshots_path, el["data-callback-url"]
-      fields = JSON.parse(el["data-fields"])
-      assert_match(%r{\Auploads/\d+-[0-9a-f]+/\$\{filename\}\z}, fields["key"])
-      assert_equal "private", fields["acl"]
-      assert_equal "201", fields["success_action_status"]
-      assert fields["policy"].present?
-      assert fields["x-amz-signature"].present?
+      assert_response :success
+      assert_select "#s3_uploader[data-url][data-fields][data-callback-url]" do |elements|
+        el = elements.first
+        assert_equal "https://s3.amazonaws.com/#{FieldPapers::S3_BUCKET_NAME}", el["data-url"]
+        assert_equal snapshots_path, el["data-callback-url"]
+        fields = JSON.parse(el["data-fields"])
+        assert_match(%r{\Auploads/\d+-[0-9a-f]+/\$\{filename\}\z}, fields["key"])
+        assert_equal "private", fields["acl"]
+        assert_equal "201", fields["success_action_status"]
+        assert fields["policy"].present?
+        assert fields["x-amz-signature"].present?
+      end
     end
   ensure
     Aws.config[:credentials] = orig_creds
@@ -126,18 +128,20 @@ class SnapshotsControllerTest < ActionController::TestCase
   test "json create creates a snapshot and enqueues processing" do
     s3_url = "https://s3.amazonaws.com/#{FieldPapers::S3_BUCKET_NAME}/uploads/123-abc/scan.jpg"
 
-    assert_difference -> { Snapshot.unscoped.count }, 1 do
-      post :create, params: {
-        snapshot: { s3_scene_url: s3_url },
-        filepath: "/#{FieldPapers::S3_BUCKET_NAME}/uploads/123-abc/scan.jpg",
-        filetype: "image/jpeg",
-        filesize: 12345,
-      }, format: :json
-    end
+    with_const(FieldPapers, :PERSIST, "s3") do
+      assert_difference -> { Snapshot.unscoped.count }, 1 do
+        post :create, params: {
+          snapshot: { s3_scene_url: s3_url },
+          filepath: "/#{FieldPapers::S3_BUCKET_NAME}/uploads/123-abc/scan.jpg",
+          filetype: "image/jpeg",
+          filesize: 12345,
+        }, format: :json
+      end
 
-    snapshot = Snapshot.unscoped.last
-    assert_response :created
-    assert_equal({ "url" => @controller.snapshot_url(snapshot) }, JSON.parse(response.body))
-    assert_enqueued_with(job: ProcessSnapshotJob, args: [snapshot.id])
+      snapshot = Snapshot.unscoped.last
+      assert_response :created
+      assert_equal({ "url" => @controller.snapshot_url(snapshot) }, JSON.parse(response.body))
+      assert_enqueued_with(job: ProcessSnapshotJob, args: [snapshot.id])
+    end
   end
 end

@@ -67,4 +67,14 @@ class ActiveSupport::TestCase
   def fp_tasks_error(klass, status)
     klass.new("fp-tasks returned #{status}", { status: status, body: { "detail" => "nope" } })
   end
+
+  def with_const(mod, name, value)
+    orig = mod.const_get(name)
+    mod.send(:remove_const, name)
+    mod.const_set(name, value)
+    yield
+  ensure
+    mod.send(:remove_const, name)
+    mod.const_set(name, orig)
+  end
 end
