@@ -21,7 +21,7 @@
 
 <% content_for :foot do %>
   <script>
-    $(function(){
+    document.addEventListener("DOMContentLoaded", function(){
       var providerTemplate = "<%= FieldPapers::ATLAS_INDEX_HEADER_TILELAYER.html_safe %>";
       var providerAttribution = '<a href="https://openstreetmap.org/copyright" target="_blank">© OpenStreetMap</a>';
       FP.map.boundingBoxes('map',{

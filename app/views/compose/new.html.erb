@@ -68,7 +68,7 @@
 
 <% content_for :foot do %>
 <script>
-  $(function(){
+  document.addEventListener("DOMContentLoaded", function(){
     FP.map.compose.select({
       selector: 'compose-map',
       initialView: [[<%= @initial_lat %>, <%= @initial_lon %>], <%= @initial_zoom %>],

@@ -84,31 +84,33 @@
     new L.Hash(map);
 
     // cache some elements
-    var atlasRows = $('#atlas_rows'),
-        atlasCols = $('#atlas_cols'),
-        atlasZoom = $("#atlas_zoom"),
-        atlasWest = $("#atlas_west"),
-        atlasSouth = $("#atlas_south"),
-        atlasEast = $("#atlas_east"),
-        atlasNorth = $("#atlas_north"),
-        atlasProvider = $('#atlas_provider'),
-        atlasPaperSize = $('#atlas_paper_size'),
-        atlasOrientation = $('#atlas_orientation'),
-        atlasTitle = $('#atlas_title'),
-        atlasText = $('#atlas_text');
+    var atlasRows = document.getElementById('atlas_rows'),
+        atlasCols = document.getElementById('atlas_cols'),
+        atlasZoom = document.getElementById('atlas_zoom'),
+        atlasWest = document.getElementById('atlas_west'),
+        atlasSouth = document.getElementById('atlas_south'),
+        atlasEast = document.getElementById('atlas_east'),
+        atlasNorth = document.getElementById('atlas_north'),
+        atlasProvider = document.getElementById('atlas_provider'),
+        atlasPaperSize = document.getElementById('atlas_paper_size'),
+        atlasOrientation = document.getElementById('atlas_orientation'),
+        atlasTitle = document.getElementById('atlas_title'),
+        atlasText = document.getElementById('atlas_text');
 
-    if (intitle) atlasTitle.val(intitle);
-    if (atlasTitle.val() === "Untitled") atlasTitle.val("");
+    if (intitle) atlasTitle.value = intitle;
+    if (atlasTitle.value === "Untitled") atlasTitle.value = "";
 
-    if (intext) atlasText.val(intext);
+    if (intext) atlasText.value = intext;
 
     // set tileLayer
-    if (defaultProviderLabel == 'userdefined')
-      atlasProvider.append($('<option>')
-                           .val(tileProviders[defaultProviderLabel].template)
-                           .text('User-provided'));
+    if (defaultProviderLabel == 'userdefined') {
+      var opt = document.createElement('option');
+      opt.value = tileProviders[defaultProviderLabel].template;
+      opt.textContent = 'User-provided';
+      atlasProvider.appendChild(opt);
+    }
     validateTileLayer(tileProviders[defaultProviderLabel].template);
-    atlasProvider.val(tileProviders[defaultProviderLabel].template);
+    atlasProvider.value = tileProviders[defaultProviderLabel].template;
 
     // scale tool
     L.control.scale().addTo(map);
@@ -126,24 +128,24 @@
       document.cookie = 'center=' + center.lat + ':' + center.lng + ':' +
                         map.getZoom() + ' ; max-age=2592000';
 
-      atlasRows.val( pages.rows );
-      atlasCols.val( pages.cols );
-      atlasZoom.val( map.getZoom() );
-      atlasWest.val( bds.getWest() );
-      atlasSouth.val( bds.getSouth() );
-      atlasEast.val( bds.getEast() );
-      atlasNorth.val( bds.getNorth() );
+      atlasRows.value = pages.rows;
+      atlasCols.value = pages.cols;
+      atlasZoom.value = map.getZoom();
+      atlasWest.value = bds.getWest();
+      atlasSouth.value = bds.getSouth();
+      atlasEast.value = bds.getEast();
+      atlasNorth.value = bds.getNorth();
     });
 
-    atlasOrientation.on('change', function(){
+    atlasOrientation.addEventListener('change', function(){
       pageComposer.setOrientation(this.value);
     });
 
-    atlasPaperSize.on('change', function(){
+    atlasPaperSize.addEventListener('change', function(){
       pageComposer.setPaperSize(this.value);
     });
 
-    atlasProvider.on('change', function(){
+    atlasProvider.addEventListener('change', function(){
       validateTileLayer(this.value);
     });
     /*
@@ -162,9 +164,9 @@
 
     // sync up the fields
     map.fire("move");
-    atlasOrientation.change();
-    atlasPaperSize.change();
-    atlasProvider.change();
+    atlasOrientation.dispatchEvent(new Event('change'));
+    atlasPaperSize.dispatchEvent(new Event('change'));
+    atlasProvider.dispatchEvent(new Event('change'));
 
     function paramByName(name) {
       var match = RegExp('[?&]' + name + '=([^&]*)').exec(window.location.search);
@@ -186,7 +188,7 @@
         }
 
         console.error('Not a valid template string.');
-        if (lastTemplate && templateSelector) templateSelector.val(lastTemplate);
+        if (lastTemplate && templateSelector) templateSelector.value = lastTemplate;
         return false;
       }
     }

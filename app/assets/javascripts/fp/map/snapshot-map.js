@@ -7,7 +7,7 @@
   Map.snapshot = function(selector, url) {
     var map = L.map(selector, FP.map.options);
 
-    $.getJSON(url, function(data) {
+    fetch(url).then(function(res) { return res.json(); }).then(function(data) {
       // provide a default location in the hash, not the L.map (since that will
       // load before L.Hash takes control)
       if (!window.location.hash) {

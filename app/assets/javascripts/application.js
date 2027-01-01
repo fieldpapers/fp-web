@@ -10,8 +10,6 @@
 // Read Sprockets README (https://github.com/sstephenson/sprockets#sprockets-directives) for details
 // about supported directives.
 //
-//= require jquery
-//= require jquery_ujs
 //= require leaflet
 //= require_directory ./fp
 //= require_tree .
@@ -54,5 +52,12 @@
     });
 
   };
+
+  document.addEventListener("click", (event) => {
+    const el = event.target.closest("[data-confirm]");
+    if (el && !window.confirm(el.dataset.confirm)) {
+      event.preventDefault();
+    }
+  });
 
 })(this);

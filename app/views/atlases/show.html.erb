@@ -69,7 +69,7 @@
 
   <% content_for :foot do %>
   <script>
-    $(function(){
+    document.addEventListener("DOMContentLoaded", function(){
       var providerObject = <%= Providers.get_layer_from_url(@atlas.get_provider_without_overlay).to_json.html_safe %>;
       var atlasProvider = "<%= @atlas.get_provider_without_overlay %>";
       var bbox = <%= @atlas.bbox %>;

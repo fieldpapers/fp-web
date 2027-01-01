@@ -292,7 +292,7 @@ L.PageLayout = L.Class.extend({
             label = L.DomUtil.create("div", "page-label", elm);
           }
 
-          $(label).text(labelText);
+          label.textContent = labelText;
 
           this.pageElements.push(elm);
         }

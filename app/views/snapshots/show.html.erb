@@ -42,7 +42,7 @@
 
 <% content_for :foot do %>
   <script>
-    $(function(){
+    document.addEventListener("DOMContentLoaded", function(){
 
     <% if @snapshot.bbox && @snapshot.provider %>
       FP.map.locator("locator-map", {

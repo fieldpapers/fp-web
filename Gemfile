@@ -10,8 +10,6 @@ gem "rails", "7.2.3.2"
 gem "sprockets-rails", "~> 3.5"
 # Use terser-ruby as compressor for JavaScript assets
 gem "terser", ">= 1.1.14"
-# Use jquery as the JavaScript library
-gem "jquery-rails"
 
 ## explicit choices
 
