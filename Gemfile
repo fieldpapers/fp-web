@@ -23,7 +23,7 @@ gem "http_accept_language"
 gem "kaminari" # pagination
 gem "kaminari-i18n"
 gem "leaflet-rails", git: 'https://github.com/stamen/leaflet-rails'
-gem "puma", "~> 7.2" # app server
+gem "puma", "~> 8.2" # app server
 gem "rails-i18n", "~> 8.1"
 gem "solid_queue", "~> 1.4" # background jobs
 gem "csv" # no longer a default gem as of Ruby 3.4
