@@ -91,4 +91,13 @@ class AtlasesControllerTest < ActionController::TestCase
     assert_select "a[href=?]", urls.atlas_path(private_source), 0
     assert_not_includes response.body, private_source.slug
   end
+
+  test "pdf format redirects to external pdf_url" do
+    atlas = create_atlas(rows: 1, cols: 1)
+    atlas.update_column(:pdf_url, "https://s3.amazonaws.com/files.fieldpapers.org/atlases/#{atlas.slug}/atlas.pdf")
+
+    get :show, params: { id: atlas.slug }, format: :pdf
+
+    assert_redirected_to atlas.pdf_url
+  end
 end

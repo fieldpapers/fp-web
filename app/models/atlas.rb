@@ -120,7 +120,8 @@ class Atlas < ActiveRecord::Base
 
   belongs_to :creator,
     class_name: "User",
-    foreign_key: "user_id"
+    foreign_key: "user_id",
+    optional: true
 
   # The atlases this one was refreshed or cloned from. These ids come from user
   # input, and loading goes through the default scope, so private (and failed)

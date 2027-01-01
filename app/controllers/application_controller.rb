@@ -52,7 +52,7 @@ class ApplicationController < ActionController::Base
 
   def redirect_www
     if request.host.starts_with?('www.')
-      redirect_to "https://#{request.host.sub('www.', '')}#{request.fullpath}", status: 301
+      redirect_to "https://#{request.host.sub('www.', '')}#{request.fullpath}", status: 301, allow_other_host: true
     end
   end
 
@@ -60,7 +60,7 @@ class ApplicationController < ActionController::Base
   # 127.0.0.1, so we redirect requests to localhost there.
   def redirect_localhost
     if request.host == 'localhost'
-      redirect_to "#{request.protocol}127.0.0.1:#{request.port}#{request.fullpath}"
+      redirect_to "#{request.protocol}127.0.0.1:#{request.port}#{request.fullpath}", allow_other_host: true
     end
   end
 end

@@ -83,9 +83,10 @@ class Snapshot < ActiveRecord::Base
 
   belongs_to :uploader,
     class_name: "User",
-    foreign_key: :user_id
+    foreign_key: :user_id,
+    optional: true
 
-  belongs_to :page
+  belongs_to :page, optional: true
   has_one :atlas, through: :page
 
   # scopes
