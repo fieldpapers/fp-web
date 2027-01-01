@@ -64,7 +64,7 @@ podman compose exec web bin/rails test
 bin/rails test
 ```
 
-`bin/rails test` always runs in the `test` environment, against the `fieldpapers_test` database. [Guard](https://github.com/guard/guard) (`bundle exec guard`) can rerun tests automatically as files change.
+`bin/rails test` always runs in the `test` environment, against the `fieldpapers_test` database.
 
 ## Database Changes
 
