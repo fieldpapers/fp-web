@@ -5,7 +5,7 @@ ruby "3.4.13"
 ## standard dependencies
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails"
-gem "rails", "7.2.3.2"
+gem "rails", "~> 8.0.0"
 # Asset pipeline
 gem "sprockets-rails", "~> 3.5"
 
@@ -24,7 +24,7 @@ gem "kaminari" # pagination
 gem "kaminari-i18n"
 gem "leaflet-rails", git: 'https://github.com/stamen/leaflet-rails'
 gem "puma", "~> 7.2" # app server
-gem "rails-i18n", "~> 7.0"
+gem "rails-i18n", "~> 8.0.0"
 gem "solid_queue", "~> 1.4" # background jobs
 gem "csv" # no longer a default gem as of Ruby 3.4
 gem "json", "~> 2.21"
@@ -49,3 +49,5 @@ gem "pg", "~> 1.6"
 gem "omniauth", "~> 2.3"
 gem "omniauth-rails_csrf_protection", "~> 2.0"
 gem "omniauth_openid_connect", "~> 0.8.0"
+
+gem "minitest-mock", "~> 5.27", group: :test
