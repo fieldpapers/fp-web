@@ -88,4 +88,42 @@ class SnapshotTest < ActiveSupport::TestCase
       assert_nil Snapshot.page_for_href(href), href
     end
   end
+
+  test "validates S3 upload URL and image content type" do
+    valid_url = "https://s3.amazonaws.com/#{FieldPapers::S3_BUCKET_NAME}/uploads/123-abc/scan.jpg"
+
+    assert Snapshot.new(s3_scene_url: valid_url, scene_content_type: "image/jpeg").valid?
+    refute Snapshot.new(s3_scene_url: "https://evil.example/uploads/123/scan.jpg", scene_content_type: "image/jpeg").valid?
+    refute Snapshot.new(s3_scene_url: valid_url, scene_content_type: "application/pdf").valid?
+  end
+
+  test "saves uploaded scene file to STATIC_PATH in local persistence mode" do
+    Dir.mktmpdir do |tmpdir|
+      uploaded = Rack::Test::UploadedFile.new(StringIO.new("fake-jpeg-bytes"), "image/jpeg", true, original_filename: "scan.JPG")
+
+      with_const(FieldPapers, :PERSIST, "local") do
+        with_const(FieldPapers, :STATIC_PATH, tmpdir) do
+          snapshot = Snapshot.create!(scene: uploaded)
+
+          assert_equal "scan.JPG", snapshot.scene_file_name
+          assert_equal "image/jpeg", snapshot.scene_content_type
+          assert_equal "fake-jpeg-bytes".bytesize, snapshot.scene_file_size
+          assert_equal "#{FieldPapers::STATIC_URI_PREFIX}/snapshots/#{snapshot.slug}.jpg", snapshot.image_url
+          assert_equal "fake-jpeg-bytes", File.binread(File.join(tmpdir, "snapshots", "#{snapshot.slug}.jpg"))
+        end
+      end
+    end
+  end
+
+  private
+
+  def with_const(mod, name, value)
+    orig = mod.const_get(name)
+    mod.send(:remove_const, name)
+    mod.const_set(name, value)
+    yield
+  ensure
+    mod.send(:remove_const, name)
+    mod.const_set(name, orig)
+  end
 end

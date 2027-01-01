@@ -27,7 +27,6 @@ gem "http_accept_language"
 gem "kaminari" # pagination
 gem "kaminari-i18n"
 gem "leaflet-rails", git: 'https://github.com/stamen/leaflet-rails'
-gem "kt-paperclip", "~> 8.0" # file attachments
 gem "puma", "~> 7.2" # app server
 gem "rails-i18n", "~> 7.0"
 gem "solid_queue", "~> 1.4" # background jobs

@@ -57,34 +57,27 @@ class Snapshot < ActiveRecord::Base
 
   paginates_per 25
 
-  # paperclip (attachment) configuration
+  # snapshot upload handling (local filesystem in dev, S3 direct upload in prod)
 
-  # TODO stick this in a Module and include/extend it accordingly
-  case FieldPapers::PERSIST
-  when "local"
-    has_attached_file :scene, {
-      hash_secret: "whatever",
-      url: "/snapshots/:hash.:extension",
-    }
-
-    validates_attachment_content_type :scene, content_type: /\Aimage\/.*\Z/
-  when "s3"
-    def self.s3_url(bucket, region)
-      %r{\Ahttps?:\/\/(?:s3\.)?(?:s3-)?(#{Regexp.escape(region)})?\.?amazonaws\.com\/#{Regexp.escape(bucket)}\/(?<path>uploads\/.+\/(?<filename>.+))\z}.freeze
-    end
-
-    # Environment-specific direct upload url verifier screens for malicious posted upload locations.
-    S3_UPLOAD_URL_FORMAT = s3_url(FieldPapers::S3_BUCKET_NAME,
-                                  FieldPapers::AWS_REGION)
-
-    has_attached_file :scene
-
-    validates :s3_scene_url, presence: true, format: { with: S3_UPLOAD_URL_FORMAT }
-    validates_attachment_content_type :scene, :content_type => /\Aimage\/.*\Z/
+  def self.s3_url(bucket, region)
+    %r{\Ahttps?:\/\/(?:s3\.)?(?:s3-)?(#{Regexp.escape(region)})?\.?amazonaws\.com\/#{Regexp.escape(bucket)}\/(?<path>uploads\/.+\/(?<filename>.+))\z}.freeze
   end
+
+  # Environment-specific direct upload url verifier screens for malicious posted upload locations.
+  S3_UPLOAD_URL_FORMAT = s3_url(FieldPapers::S3_BUCKET_NAME,
+                                FieldPapers::AWS_REGION)
+
+  attr_reader :scene
+
+  validates :s3_scene_url, presence: true, format: { with: S3_UPLOAD_URL_FORMAT },
+    if: -> { FieldPapers::PERSIST == "s3" }
+  validates :scene_file_name, presence: true,
+    if: -> { FieldPapers::PERSIST == "local" }
+  validates :scene_content_type, format: { with: /\Aimage\/.*\z/ }
 
   # callbacks
   after_initialize :apply_defaults
+  after_save :save_local_scene, if: -> { FieldPapers::PERSIST == "local" && @scene.present? }
 
   # relations
 
@@ -196,8 +189,18 @@ class Snapshot < ActiveRecord::Base
     end
   end
 
+  def scene=(uploaded_file)
+    @scene = uploaded_file
+    return unless uploaded_file
+
+    self.scene_file_name = File.basename(uploaded_file.original_filename.to_s)
+    self.scene_content_type = uploaded_file.content_type
+    self.scene_file_size = uploaded_file.size
+    self.scene_updated_at = Time.current
+  end
+
   def image_url
-    s3_scene_url || FieldPapers::STATIC_URI_PREFIX + scene.url
+    s3_scene_url || "#{FieldPapers::STATIC_URI_PREFIX}/snapshots/#{local_scene_filename}"
   end
 
   def image_filename
@@ -276,5 +279,17 @@ private
 
   def apply_defaults
     self.progress ||= 0
+  end
+
+  def local_scene_filename
+    ext = File.extname(scene_file_name.to_s).downcase.gsub(/[^a-z0-9.]/, "")
+    "#{slug}#{ext}"
+  end
+
+  def save_local_scene
+    dir = File.join(FieldPapers::STATIC_PATH, "snapshots")
+    FileUtils.mkdir_p(dir)
+    File.binwrite(File.join(dir, local_scene_filename), @scene.read)
+    @scene = nil
   end
 end
